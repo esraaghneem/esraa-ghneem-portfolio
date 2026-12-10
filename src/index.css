@@ -1,0 +1,80 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/figtree";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 245 247;
+    --surface: 255 255 255;
+    --ink: 53 40 58;
+    --muted: 114 98 120;
+    --line: 236 222 230;
+    --rose: 156 74 115;
+    --rose-soft: 243 226 235;
+    --lilac: 231 225 245;
+    --sage: 220 232 225;
+    --on-rose: 255 247 250;
+    --shadow: 120 60 90;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 33 22 36;
+    --surface: 46 32 49;
+    --ink: 250 238 244;
+    --muted: 205 184 200;
+    --line: 76 56 80;
+    --rose: 244 168 200;
+    --rose-soft: 82 48 72;
+    --lilac: 66 52 98;
+    --sage: 44 70 62;
+    --on-rose: 50 20 38;
+    --shadow: 12 4 16;
+    color-scheme: dark;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(60rem 40rem at 88% -8%, rgb(244 168 200 / 0.10), transparent 60%),
+      radial-gradient(50rem 36rem at -8% 45%, rgb(185 160 240 / 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color .4s ease, color .4s ease;
+  }
+  section[id] { scroll-margin-top: 5rem; }
+  h1, h2, h3 { @apply font-display font-medium tracking-tight; }
+  ::selection { background: rgb(var(--rose) / .28); }
+  :focus-visible { outline: 2px solid rgb(var(--rose)); outline-offset: 3px; border-radius: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-24 sm:py-32; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300;
+  }
+  .btn-primary {
+    @apply bg-rose text-on-rose shadow-soft hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface/60 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-rose/50 hover:text-rose;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-rose-soft px-3 py-1 text-[0.8rem] font-medium text-ink/80;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-rose focus:outline-none focus:ring-4 focus:ring-rose/15;
+  }
+  .arch { border-radius: 999px 999px 32px 32px; }
+}
