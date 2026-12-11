@@ -57,8 +57,7 @@ export default function Hero() {
             <a href="#contact" className="btn btn-ghost">
               <Mail size={17} /> Contact Me
             </a>
-            <a href={`${import.meta.env.BASE_URL}Esraa_Ghneem_CV.pdf`} download className="btn btn-ghost">
-              <Download size={17} /> Download CV
+            <a href={`${import.meta.env.BASE_URL}Esraa-Ghneem-CV.pdf`} download className="btn btn-ghost">              <Download size={17} /> Download CV
             </a>
           </motion.div>
 
